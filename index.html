@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RelaxHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main App -->
+    <div id="mainApp" class="container">
+        <div class="meditation-background">
+            <div class="breathing-gradient"></div>
+            <div class="wave-layer"></div>
+            <div class="floating-particles">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+        </div>
+        <header>
+            <h1>RelaxHub</h1>
+            <p>Your personal space for peace and tranquility</p>
+        </header>
+
+        <nav class="navigation">
+            <button class="nav-btn" data-section="breathing">Breathing</button>
+            <button class="nav-btn" data-section="meditation">Meditation</button>
+            <button class="nav-btn" data-section="sounds">Sounds</button>
+            <button class="nav-btn" data-section="risk">Risk</button>
+            <button class="nav-btn" data-section="quotes">Quotes</button>
+        </nav>
+
+        <!-- Breathing Section -->
+        <section id="breathing" class="section">
+            <h2>Breathing Exercise</h2>
+            <div class="breathing-container">
+                <div class="breathing-circle">
+                    <span class="breathing-text">Click to Start</span>
+                </div>
+                <div class="breathing-controls">
+                    <button class="control-btn" onclick="startBreathing()">Start</button>
+                    <button class="control-btn" onclick="stopBreathing()">Stop</button>
+                </div>
+                <div class="breathing-info">
+                    <p>Follow the circle's rhythm: Inhale for 4 seconds, hold for 2, exhale for 4, hold for 2</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meditation Section -->
+        <section id="meditation" class="section">
+            <h2>Meditation Timer</h2>
+            <div class="meditation-container">
+                <div class="meditation-timer">
+                    <div class="timer-display" id="timerDisplay">00:00</div>
+                    <div class="timer-controls">
+                        <button class="time-btn" onclick="setMeditationTime(5)">5 min</button>
+                        <button class="time-btn" onclick="setMeditationTime(10)">10 min</button>
+                        <button class="time-btn" onclick="setMeditationTime(15)">15 min</button>
+                        <button class="time-btn" onclick="setMeditationTime(20)">20 min</button>
+                    </div>
+                    <div class="custom-timer">
+                        <span>Custom Timer:</span>
+                        <button class="timer-btn" onclick="adjustTimer(-1)">▼</button>
+                        <input type="range" id="timerSlider" min="1" max="60" value="10" onchange="setCustomTimer(this.value)">
+                        <button class="timer-btn" onclick="adjustTimer(1)">▲</button>
+                        <span id="timerValue">10 min</span>
+                    </div>
+                    <div class="meditation-controls">
+                        <button class="control-btn" onclick="startMeditation()">Start</button>
+                        <button class="control-btn" onclick="pauseMeditation()">Pause</button>
+                        <button class="control-btn" onclick="resetMeditation()">Reset</button>
+                    </div>
+                </div>
+                <div class="meditation-tips">
+                    <h3>Meditation Tips</h3>
+                    <ul>
+                        <li>Find a comfortable, quiet space</li>
+                        <li>Sit with your back straight</li>
+                        <li>Close your eyes or soften your gaze</li>
+                        <li>Focus on your breath</li>
+                        <li>When thoughts arise, gently return to your breath</li>
+                        <li>Be patient and kind with yourself</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sounds Section -->
+        <section id="sounds" class="section">
+            <h2>Ambient Sounds</h2>
+            <div class="sounds-container">
+                <div class="sound-grid">
+                    <div class="sound-card">
+                        <div class="sound-icon">🌧️</div>
+                        <h3>Rain</h3>
+                        <button class="play-btn" onclick="toggleSound('rain')">Play</button>
+                    </div>
+                    <div class="sound-card">
+                        <div class="sound-icon">🌊</div>
+                        <h3>Ocean Waves</h3>
+                        <button class="play-btn" onclick="toggleSound('ocean')">Play</button>
+                    </div>
+                    <div class="sound-card">
+                        <div class="sound-icon">🌲</div>
+                        <h3>Forest</h3>
+                        <button class="play-btn" onclick="toggleSound('forest')">Play</button>
+                    </div>
+                    <div class="sound-card">
+                        <div class="sound-icon">🦗</div>
+                        <h3>Cricket Sounds</h3>
+                        <button class="play-btn" onclick="toggleSound('cricket')">Play</button>
+                    </div>
+                </div>
+                <div class="volume-control">
+                    <span>Volume:</span>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="50" onchange="setVolume(this.value)">
+                    <span id="volumeValue">50%</span>
+                </div>
+            </div>
+            
+            <h2>Relaxing Music</h2>
+            <div class="sounds-container">
+                <div class="sound-grid">
+                    <div class="sound-card">
+                        <div class="sound-icon">🎵</div>
+                        <h3>Soft Pop</h3>
+                        <button class="play-btn" onclick="toggleMusic('softpop')">Play</button>
+                    </div>
+                    <div class="sound-card">
+                        <div class="sound-icon">🎶</div>
+                        <h3>Relaxing Instrumental</h3>
+                        <button class="play-btn" onclick="toggleMusic('instrumental')">Play</button>
+                    </div>
+                    <div class="sound-card">
+                        <div class="sound-icon">🎼</div>
+                        <h3>Chill Lounge</h3>
+                        <button class="play-btn" onclick="toggleMusic('lounge')">Play</button>
+                    </div>
+                    <div class="sound-card">
+                        <div class="sound-icon">🎹</div>
+                        <h3>Piano Melodies</h3>
+                        <button class="play-btn" onclick="toggleMusic('piano')">Play</button>
+                    </div>
+                    <div class="sound-card">
+                        <div class="sound-icon">🎵</div>
+                        <h3>Summer Night</h3>
+                        <button class="play-btn" onclick="toggleMusic('summer')">Play</button>
+                    </div>
+                </div>
+                <div class="volume-control">
+                    <span>Volume:</span>
+                    <input type="range" id="musicVolumeSlider" min="0" max="100" value="50" onchange="setMusicVolume(this.value)">
+                    <span id="musicVolumeValue">50%</span>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Risk Section -->
+        <section id="risk" class="section">
+            <div class="bhojpuri-frame">
+                <h2>Bhojpuri Mood</h2>
+                <div class="sounds-container" id="bhojpuriGrid">
+                    <div class="sound-grid">
+                        <div class="sound-card">
+                            <div class="sound-icon">🎵</div>
+                            <h3>Sound 1</h3>
+                            <button class="play-btn" onclick="toggleBhojpuri('folk')">Play</button>
+                        </div>
+                        <div class="sound-card">
+                            <div class="sound-icon">🎶</div>
+                            <h3>Sound 2</h3>
+                            <button class="play-btn" onclick="toggleBhojpuri('dance')">Play</button>
+                        </div>
+                        <div class="sound-card">
+                            <div class="sound-icon">🎼</div>
+                            <h3>Sound 3</h3>
+                            <button class="play-btn" onclick="toggleBhojpuri('love')">Play</button>
+                        </div>
+                        <div class="sound-card">
+                            <div class="sound-icon">🎹</div>
+                            <h3>Sound 4</h3>
+                            <button class="play-btn" onclick="toggleBhojpuri('festival')">Play</button>
+                        </div>
+                        <div class="sound-card">
+                            <div class="sound-icon">🎷</div>
+                            <h3>Sound 5</h3>
+                            <button class="play-btn" onclick="toggleBhojpuri('traditional')">Play</button>
+                        </div>
+ </div>
+
+                    </div>
+                    <div class="volume-control">
+                        <span>Volume:</span>
+                        <input type="range" id="bhojpuriVolumeSlider" min="0" max="100" value="50" onchange="setBhojpuriVolume(this.value)">
+                        <span id="bhojpuriVolumeValue">50%</span>
+                    </div>
+                </div>
+                <div class="big-icon-result" id="bigIconResult" style="display: none;">
+                    <div class="big-music-icon" id="bigMusicIcon"></div>
+                    <button class="control-btn" onclick="resetShuffle()">Shuffle Again</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quotes Section -->
+        <section id="quotes" class="section">
+            <h2>Daily Inspiration</h2>
+            <div class="quotes-container">
+                <div class="quote-display">
+                    <p id="currentQuote"></p>
+                    <p id="quoteAuthor"></p>
+                </div>
+                <button class="control-btn" onclick="nextQuote()">Next Quote</button>
+            </div>
+        </section>
+    </div>
+
+    <footer id="mainFooter" style="display: none;">
+        <p>&copy; 2024 RelaxHub. Find your inner peace.</p>
+    </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
